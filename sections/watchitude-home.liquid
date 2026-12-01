@@ -9,6 +9,18 @@
     <a href="{{ routes.all_products_collection_url }}" class="wt-sale__btn">Shop the sale</a>
   </div>
 </aside>
+{%- endif %}
+{%- comment -%} December band: Dec 2 - Dec 31 (shop time, US/Eastern), matching the
+  "December: 25% off Endless Bubble Wrap Red, Green" automatic discount. Never shown alongside the Black Friday band. {%- endcomment -%}
+{%- if wt_sale_on == false and wt_now >= 202612020000 and wt_now <= 202612312359 %}
+<aside class="wt-sale" aria-label="December sale">
+  <div class="wt-sale__inner">
+    <p class="wt-sale__eyebrow">December deal &middot; through Dec 31</p>
+    <p class="wt-sale__title"><span>Endless Bubble Wrap in Red &amp; Green:</span> <span>25% off.</span></p>
+    <p class="wt-sale__note">Taken off automatically at checkout &mdash; no code needed.</p>
+    <a href="{{ p_bubble.url | default: routes.all_products_collection_url }}" class="wt-sale__btn">Shop Bubble Wrap</a>
+  </div>
+</aside>
 {%- endif %} <section id="top" class="wt-section wt-hero">
   <div class="wt-hero__grid">
     <article class="wt-hero__feature" data-wt-option="sushi">
